@@ -1,0 +1,4 @@
+services:
+  Drupal\multiaccess_uli_ui\Hook\MultiaccessUliUiHooks:
+    class: Drupal\multiaccess_uli_ui\Hook\MultiaccessUliUiHooks
+    autowire: true

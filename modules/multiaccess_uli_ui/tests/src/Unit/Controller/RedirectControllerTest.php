@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\multiaccess_uli_ui\Controller\Unit;
 
-use Drupal\multiaccess_uli_ui\Controller\RedirectController;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\multiaccess_uli_ui\Controller\RedirectController;
 
 /**
  * Test RedirectController.
  *
  * @group multiaccess
  */
+#[Group('multiaccess')]
 class RedirectControllerTest extends TestCase {
 
   /**
@@ -25,10 +28,11 @@ class RedirectControllerTest extends TestCase {
    * @cover ::removeDomainAndPort
    * @dataProvider providerRemoveDomainAndPort
    */
+  #[DataProvider('providerRemoveDomainAndPort')]
   public function testRemoveDomainAndPort(string $message, string $input, string $expected) {
     $object = $this->getMockBuilder(RedirectController::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -48,7 +52,7 @@ class RedirectControllerTest extends TestCase {
   /**
    * Provider for testRemoveDomainAndPort().
    */
-  public function providerRemoveDomainAndPort() {
+  public static function providerRemoveDomainAndPort() {
     return [
       [
         'message' => 'Empty string',

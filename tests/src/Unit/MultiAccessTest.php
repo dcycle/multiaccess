@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\multiaccess\Unit;
 
-use Drupal\multiaccess\MultiAccess;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\multiaccess\MultiAccess;
 
 /**
  * Test MultiAccess.
  *
  * @group multiaccess
  */
+#[Group('multiaccess')]
 class MultiAccessTest extends TestCase {
 
   /**
@@ -25,10 +28,11 @@ class MultiAccessTest extends TestCase {
    * @cover ::extractDomainFromUrl
    * @dataProvider providerExtractDomainFromUrl
    */
+  #[DataProvider('providerExtractDomainFromUrl')]
   public function testExtractDomainFromUrl(string $message, string $input, string $expected) {
     $object = $this->getMockBuilder(MultiAccess::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -48,7 +52,7 @@ class MultiAccessTest extends TestCase {
   /**
    * Provider for testExtractDomainFromUrl().
    */
-  public function providerExtractDomainFromUrl() {
+  public static function providerExtractDomainFromUrl() {
     return [
       [
         'message' => 'Empty URL',

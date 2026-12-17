@@ -4,5 +4,5 @@
 #
 set -e
 
-docker-compose down -v
+docker compose down -v
 docker network rm multiaccess_default

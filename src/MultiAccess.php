@@ -4,6 +4,7 @@ namespace Drupal\multiaccess;
 
 use Drupal\Component\Utility\Crypt;
 use Drupal\Component\Utility\UrlHelper;
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\multiaccess\Integration\Integration;
 use Drupal\multiaccess\Integration\IntegrationDestination;
@@ -327,7 +328,7 @@ class MultiAccess implements MultiAccessInterface {
             '@k' => $key,
           ]),
           'value' => count($all),
-          'severity' => REQUIREMENT_INFO,
+          'severity' => RequirementSeverity::Info,
         ];
       }
     }
