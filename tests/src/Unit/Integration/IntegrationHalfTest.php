@@ -19,10 +19,18 @@ class IntegrationHalfTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(IntegrationHalf::class)
-      // [] no methods are mocked; otherwise list the methods here.
-      ->onlyMethods([])
+      ->onlyMethods([
+        'remoteLocation',
+        'localLocation',
+      ])
       ->disableOriginalConstructor()
       ->getMock();
+
+    $object->method('remoteLocation')
+      ->willReturn('remote');
+
+    $object->method('localLocation')
+      ->willReturn('local');
 
     $this->assertTrue(is_object($object));
   }
