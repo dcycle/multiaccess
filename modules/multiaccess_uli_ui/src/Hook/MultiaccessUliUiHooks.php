@@ -2,8 +2,8 @@
 
 namespace Drupal\multiaccess_uli_ui\Hook;
 
-use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 
 /**
@@ -17,10 +17,10 @@ class MultiaccessUliUiHooks {
    * Implements hook_help().
    */
   #[Hook('help')]
-  public function help($route_name, \Drupal\Core\Routing\RouteMatchInterface $route_match) {
+  public function help($route_name, RouteMatchInterface $route_match) {
 
     switch ($route_name) {
-    // Main module help for the multiaccess module.
+      // Main module help for the multiaccess module.
       case 'help.page.multiaccess_uli_ui':
         $output = '';
         $output .= '<h2>' . $this->t('Drupal Multiaccess') . '</h2>';
