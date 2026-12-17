@@ -77,6 +77,7 @@ class MultiAccessUser implements MultiAccessUserInterface {
    * {@inheritdoc}
    */
   public function getLoginLink() : string {
+    // @phpstan-ignore-next-line
     return \Drupal::service(OneTimeAuthentication::class)->generateOneTimeLoginUrl($this->drupalUser)->toString();
   }
 
