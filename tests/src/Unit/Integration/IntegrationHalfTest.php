@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\multiaccess\Integration\Unit;
 
-use Drupal\multiaccess\Integration\IntegrationHalf;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\multiaccess\Integration\IntegrationHalf;
 
 /**
  * Test IntegrationHalf.
  *
  * @group multiaccess
  */
+#[Group('multiaccess')]
 class IntegrationHalfTest extends TestCase {
 
   /**
@@ -17,10 +19,18 @@ class IntegrationHalfTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(IntegrationHalf::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods([
+        'remoteLocation',
+        'localLocation',
+      ])
       ->disableOriginalConstructor()
-      ->getMockForAbstractClass();
+      ->getMock();
+
+    $object->method('remoteLocation')
+      ->willReturn('remote');
+
+    $object->method('localLocation')
+      ->willReturn('local');
 
     $this->assertTrue(is_object($object));
   }

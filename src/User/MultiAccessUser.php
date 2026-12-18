@@ -2,6 +2,7 @@
 
 namespace Drupal\multiaccess\User;
 
+use Drupal\user\OneTimeAuthentication;
 use Drupal\user\UserInterface;
 
 /**
@@ -76,7 +77,8 @@ class MultiAccessUser implements MultiAccessUserInterface {
    * {@inheritdoc}
    */
   public function getLoginLink() : string {
-    return user_pass_reset_url($this->drupalUser) . '/login';
+    // @phpstan-ignore-next-line
+    return \Drupal::service(OneTimeAuthentication::class)->generateOneTimeLoginUrl($this->drupalUser)->toString();
   }
 
 }
