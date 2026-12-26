@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\multiaccess\Controller\Unit;
 
-use Drupal\multiaccess\Controller\MultiAccessLoginLink;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\multiaccess\Controller\MultiAccessLoginLink;
 
 /**
  * Test MultiAccessLoginLink.
  *
  * @group multiaccess
  */
+#[Group('multiaccess')]
 class MultiAccessLoginLinkTest extends TestCase {
 
   /**
@@ -17,8 +19,8 @@ class MultiAccessLoginLinkTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(MultiAccessLoginLink::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

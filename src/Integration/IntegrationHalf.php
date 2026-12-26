@@ -157,7 +157,7 @@ abstract class IntegrationHalf implements FormattableIntegrationInterface, Integ
     $public_key = $this->getRemotePublicKey();
     if (!openssl_public_encrypt($decrypted, $encrypted, $public_key)) {
       throw new \Exception('Could not encrypt the data with public key');
-    };
+    }
     $candidate = base64_encode($encrypted);
     if (!$candidate) {
       throw new \Exception('Encrypted string cannot be empty');

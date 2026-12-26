@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\multiaccess\Integration\Unit;
 
-use Drupal\multiaccess\Integration\IntegrationSource;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\multiaccess\Integration\IntegrationSource;
 
 /**
  * Test IntegrationSource.
  *
  * @group multiaccess
  */
+#[Group('multiaccess')]
 class IntegrationSourceTest extends TestCase {
 
   /**
@@ -25,9 +28,10 @@ class IntegrationSourceTest extends TestCase {
    * @cover ::fixLoginLinkDomain
    * @dataProvider providerFixLoginLinkDomain
    */
+  #[DataProvider('providerFixLoginLinkDomain')]
   public function testFixLoginLinkDomain(string $message, string $input, string $expected) {
     $object = $this->getMockBuilder(IntegrationSource::class)
-      ->setMethods([
+      ->onlyMethods([
         'getPublicUrl',
       ])
       ->disableOriginalConstructor()
@@ -54,7 +58,7 @@ class IntegrationSourceTest extends TestCase {
   /**
    * Provider for testFixLoginLinkDomain().
    */
-  public function providerFixLoginLinkDomain() {
+  public static function providerFixLoginLinkDomain() {
     return [
       [
         'message' => 'Base case',
@@ -64,12 +68,10 @@ class IntegrationSourceTest extends TestCase {
       [
         'message' => 'Base case (https)',
         'input' => 'https://default/user/blabla',
-        'input' => 'https://default/user/blabla',
         'expected' => '/user/blabla',
       ],
       [
         'message' => 'Valid domain',
-        'input' => 'https://default.something.example.com/user/blabla',
         'input' => 'https://default.something.example.com/user/blabla',
         'expected' => '/user/blabla',
       ],

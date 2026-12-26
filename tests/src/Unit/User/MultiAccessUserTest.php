@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\multiaccess\User\Unit;
 
-use Drupal\multiaccess\User\MultiAccessUser;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\multiaccess\User\MultiAccessUser;
 
 /**
  * Test MultiAccessUser.
  *
  * @group multiaccess
  */
+#[Group('multiaccess')]
 class MultiAccessUserTest extends TestCase {
 
   /**
@@ -17,8 +19,8 @@ class MultiAccessUserTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(MultiAccessUser::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

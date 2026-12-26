@@ -65,7 +65,7 @@ function multiaccess_selftest() {
     print('[' . $status . '] ' . $string . PHP_EOL);
   })) {
     exit(1);
-  };
+  }
 }
 
 /**

@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\multiaccess\Integration\Unit;
 
-use Drupal\multiaccess\Integration\IntegrationSourceFactory;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\multiaccess\Integration\IntegrationSourceFactory;
 
 /**
  * Test IntegrationSourceFactory.
  *
  * @group multiaccess
  */
+#[Group('multiaccess')]
 class IntegrationSourceFactoryTest extends TestCase {
 
   /**
@@ -17,8 +19,8 @@ class IntegrationSourceFactoryTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(IntegrationSourceFactory::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      // [] no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

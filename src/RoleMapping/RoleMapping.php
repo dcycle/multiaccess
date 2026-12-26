@@ -77,7 +77,7 @@ class RoleMapping implements RoleMappingInterface {
     $return = [];
     foreach ($this->roleMapping as $local_role => $remote_roles) {
       foreach ($remote_roles as $remote_role) {
-        $return[] = '["role_mapping"]["' . $local_role . '"][] = ' . '"' . $remote_role . '";';
+        $return[] = "[\"role_mapping\"][\"{$local_role}\"][] = \"{$remote_role}\";";
       }
     }
     return $return;
