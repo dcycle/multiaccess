@@ -24,6 +24,20 @@ class IntegrationSource extends IntegrationHalf implements IntegrationSourceInte
   protected $publicUrl;
 
   /**
+   * Whether links to privileged accounts are allowed for all source users.
+   *
+   * @var bool
+   */
+  protected $allowPrivilegedLogin = FALSE;
+
+  /**
+   * {@inheritdoc}
+   */
+  public function allowPrivilegedLogin() : bool {
+    return $this->allowPrivilegedLogin;
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function fixLoginLinkDomain(string $loginLink) : string {
@@ -50,10 +64,14 @@ class IntegrationSource extends IntegrationHalf implements IntegrationSourceInte
    *   The local private key.
    * @param string $publicUrl
    *   The public url.
+   * @param bool $allowPrivilegedLogin
+   *   Whether to allow login links to privileged accounts even if the role
+   *   mapping does not grant a privileged role.
    */
-  public function __construct(string $uuid, RoleMappingInterface $roleMapping, string $remotePublicKey, string $localPrivateKey, string $publicUrl) {
+  public function __construct(string $uuid, RoleMappingInterface $roleMapping, string $remotePublicKey, string $localPrivateKey, string $publicUrl, bool $allowPrivilegedLogin = FALSE) {
     $this->roleMapping = $roleMapping;
     $this->publicUrl = $publicUrl;
+    $this->allowPrivilegedLogin = $allowPrivilegedLogin;
     parent::__construct(
       uuid: $uuid,
       localPrivateKey: $localPrivateKey,

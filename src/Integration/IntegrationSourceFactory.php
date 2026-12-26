@@ -31,6 +31,7 @@ class IntegrationSourceFactory extends IntegrationFactory implements Integration
       localPrivateKey: $line['local_private_key'] ?? '',
       remotePublicKey: $line['remote_public_key'] ?? '',
       publicUrl: $line['public_url'] ?? '',
+      allowPrivilegedLogin: ($line['allow_privileged_login'] ?? FALSE) === TRUE,
     );
   }
 

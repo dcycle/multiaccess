@@ -26,8 +26,9 @@ abstract class MultiAccessControllerBase extends ControllerBase {
     }
     catch (\Throwable $t) {
       $this->logThrowable($t);
+      // This endpoint is public, so keep the details in the logs only.
       $return = new JsonResponse([
-        'error' => $t->getMessage(),
+        'error' => 'The request could not be processed. See the logs of the destination site for details.',
       ]);
       return $return;
     }

@@ -30,7 +30,8 @@ class MultiAccessLoginLink extends MultiAccessControllerBase {
       $return['link'] = $this->encrypt($request, $loginLink);
     }
     else {
-      $return['error'] = $response->errors();
+      // Logged, but not shown to the client, by the parent class.
+      throw new \Exception($response->errors());
     }
 
     return $return;

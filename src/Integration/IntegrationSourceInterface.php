@@ -48,4 +48,12 @@ interface IntegrationSourceInterface extends IntegrationHalfInterface, Formattab
    */
   public function getIntegrationUuid() : string;
 
+  /**
+   * Whether links to privileged accounts are allowed for all source users.
+   *
+   * @return bool
+   *   TRUE if explicitly allowed in the unversioned settings.
+   */
+  public function allowPrivilegedLogin() : bool;
+
 }

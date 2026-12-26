@@ -109,4 +109,20 @@ interface MultiAccessInterface extends DependencyInjectionTraitInterface {
    */
   public function getUser(string $email, array $roles) : MultiAccessUserInterface;
 
+  /**
+   * Throw an exception if logging in would escalate privileges.
+   *
+   * Accounts are matched by email, which source users might be able to change
+   * without verification. Therefore an existing privileged account can only be
+   * accessed if the role mapping itself grants a privileged role.
+   *
+   * @param string $email
+   *   The email of the account, which might not exist.
+   * @param array $roles
+   *   The destination roles granted by the role mapping.
+   *
+   * @throws \Exception
+   */
+  public function validateNoPrivilegeEscalation(string $email, array $roles);
+
 }

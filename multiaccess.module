@@ -47,12 +47,17 @@ function multiaccess_new_integration(string $label, string $public, string $inte
  * Print a one-time login link for the first destination.
  *
  * Used by .//Users/albert/Documents/dev/docker/modules/multiaccess/scripts/test-running-environment.sh.
+ *
+ * @param string $email
+ *   Email of an account on the source; defaults to that of user 1.
+ * @param string $path
+ *   Path to go to on the destination after login.
  */
-function multiaccess_get_remote_uli_for_first_destination() {
+function multiaccess_get_remote_uli_for_first_destination(string $email = '', string $path = '') {
   print_r(multiaccess()
     ->integrationDestinationFactory()
     ->firstDestination()
-    ->uli(multiaccess()->getUserOneEmail()));
+    ->uli($email ?: multiaccess()->getUserOneEmail(), $path));
 }
 
 /**

@@ -77,8 +77,10 @@ class MultiAccessUser implements MultiAccessUserInterface {
    * {@inheritdoc}
    */
   public function getLoginLink() : string {
+    // The link must log the user in immediately. Otherwise, if it is followed
+    // by ?destination=..., Drupal redirects to the destination before login.
     // @phpstan-ignore-next-line
-    return \Drupal::service(OneTimeAuthentication::class)->generateOneTimeLoginUrl($this->drupalUser)->toString();
+    return \Drupal::service(OneTimeAuthentication::class)->generateOneTimeLoginUrl($this->drupalUser, immediate: TRUE)->toString();
   }
 
 }

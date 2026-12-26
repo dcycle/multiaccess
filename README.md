@@ -37,7 +37,25 @@ In the context of this module,
 The source site has complete control of the destination site
 -----
 
-The source site can get a one-time login link to the root user, in effect allowing the source site to control the destination site. The destination site cannot control the source site.
+The source site can create accounts and log in to them on the destination site and, if the role mapping or settings allow it (see "Privileged accounts", below), get a one-time login link to the root user, in effect allowing the source site to control the destination site. The destination site cannot control the source site.
+
+Privileged accounts
+-----
+
+Accounts are matched by email only. Drupal does not verify new addresses when users change their email, so a user on the source could set their email to that of an administrator on the destination.
+
+Therefore, starting with 4.x, the destination refuses login links to user 1, and to any account which can administer users or permissions, unless the role mapping grants the source user a role with one of those permissions (for example administrator => [administrator]).
+
+To restore the previous behaviour, if you trust all users on the source site, add this to the unversioned settings of the _destination_ site:
+
+    $config["multiaccess.unversioned"]["sources"]["UUID"]["allow_privileged_login"] = TRUE;
+
+This does not protect non-administrative accounts: a source user who can change their email without verification can still access a non-administrative account having the same email on the destination. If that matters to you, require email verification on the source site.
+
+Errors
+-----
+
+The destination does not tell the source why a request failed, because its endpoints are public. Look in the destination site's logs.
 
 Typical workflow
 -----

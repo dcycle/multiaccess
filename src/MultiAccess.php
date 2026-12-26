@@ -335,4 +335,35 @@ class MultiAccess implements MultiAccessInterface {
     return $requirements;
   }
 
+  /**
+   * {@inheritdoc}
+   */
+  public function validateNoPrivilegeEscalation(string $email, array $roles) {
+    // Either of these allows a user to take over any other account.
+    $permissions = ['administer users', 'administer permissions'];
+
+    foreach ($this->entityTypeManager()->getStorage('user_role')->loadMultiple($roles) as $role) {
+      foreach ($permissions as $permission) {
+        // Always TRUE for administrator roles.
+        if ($role->hasPermission($permission)) {
+          return;
+        }
+      }
+    }
+
+    $users = $this->entityTypeManager()
+      ->getStorage('user')
+      ->loadByProperties(['mail' => $email]);
+
+    foreach ($users as $user) {
+      $privileged = $user->id() == 1;
+      foreach ($permissions as $permission) {
+        $privileged = $privileged || $user->hasPermission($permission);
+      }
+      if ($privileged) {
+        throw new \Exception('Refusing a login link to privileged user ' . $user->id() . ' because the role mapping does not grant a privileged role. See "Privileged accounts" in README.md.');
+      }
+    }
+  }
+
 }

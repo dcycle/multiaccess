@@ -20,6 +20,9 @@ class ResponseFactory implements ResponseFactoryInterface {
     try {
       $roles = $source->getRoleMapping()
         ->sourceToDestinationRoles(Json::decode($rolesJson));
+      if (!$source->allowPrivilegedLogin()) {
+        $this->app()->validateNoPrivilegeEscalation($email, $roles);
+      }
       return new ValidResponse($this->app()
         ->getUser($email, $roles)
         ->getLoginLink());

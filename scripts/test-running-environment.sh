@@ -9,8 +9,8 @@ echo '=> Running tests on a running environment.'
 echo 'Make sure we can create a new integration'
 docker compose exec drupal_source /bin/bash -c './modules/custom/multiaccess/scripts/lib/docker-resources/create-test-integration.sh'
 
-echo 'Log on to the source and get a unique login link for the destination'
-docker compose exec drupal_source /bin/bash -c 'drush ev "multiaccess_get_remote_uli_for_first_destination();"'
+echo 'Make sure login links work, and that privileged accounts are protected'
+docker compose exec -T drupal_source /bin/bash -c './modules/custom/multiaccess/scripts/lib/docker-resources/test-login-links.sh'
 
 echo 'Test the running environment'
 docker compose exec drupal_source /bin/bash -c 'drush ev "multiaccess_selftest();"'
